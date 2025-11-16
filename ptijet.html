@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Visualisation GeoServer - IAV</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map { width: 100%; height: 100vh; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        // 1. Initialisation de la carte centrée sur l'IAV
+        var map = L.map('map').setView([35.006, -5.923], 17);
+
+        // 2. Fond de carte OpenStreetMap
+        var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // 3. Couches GeoServer
+        var orthoGeoTIFF = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:orthophoto_iav_Mercator_geotiff',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var orthoCOG = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:orthophoto_iav_Mercator_COG',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var oumaymaCOG = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:oumayma-qgis_COG',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var orthoMulti = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:orthophotomultispectral',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var NDVI_tiff = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:orthophotomultispectral_NDVI',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var NDVI_COG = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:orthophotomultispectral_NDVI_COG',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var BRR_tiff = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:BRR',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var BRR_COG = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:BRR_COG',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var EXG = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:ExG',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var EXG_COG = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:ExG_COG',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var EXR = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:ExR',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var ExR_COG = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:ExR_COG',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var NGRDI = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:NGRDI',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var NGRDI_COG = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:NGRDI_COG',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var VARI = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:VARI',
+            format: 'image/png',
+            transparent: true
+        });
+
+        var VARI_COG = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+            layers: 'exercice3:VARI_COG',
+            format: 'image/png',
+            transparent: true
+        });
+
+        // 4. Contrôle pour basculer entre les couches
+        var baseMaps = {
+            "Ortho GeoTIFF": orthoGeoTIFF,
+            "Ortho COG": orthoCOG,
+            "Oumayma COG": oumaymaCOG,
+            "Orthophotomulti": orthoMulti,
+            "NDVI TIFF": NDVI_tiff,
+            "NDVI COG": NDVI_COG,
+            "BRR TIFF": BRR_tiff,
+            "BRR COG": BRR_COG,
+            "EXG": EXG,
+            "EXG COG": EXG_COG,
+            "EXR": EXR,
+            "ExR COG": ExR_COG,
+            "NGRDI": NGRDI,
+            "NGRDI COG": NGRDI_COG,
+            "VARI": VARI,
+            "VARI COG": VARI_COG
+        };
+
+        L.control.layers(baseMaps).addTo(map);
+
+        // 5. Ajouter une couche visible par défaut (Orthophoto IAV COG)
+        orthoCOG.addTo(map);
+    </script>
+</body>
+</html>
